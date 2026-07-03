@@ -1,181 +1,85 @@
 # Banking System
 
-A simple command-line banking system application built with Python that allows users to manage their bank accounts with essential operations.
+A simple command-line banking system written in Python. Each account is persisted as a JSON file in the data/ directory (data/<id>.json).
 
 ## Overview
 
-This is an intermediate-level Python project that implements a basic banking system with account management, deposits, withdrawals, money transfers, and transaction history tracking. The application uses an in-memory dictionary to store account data.
+This intermediate-level project implements a basic banking system with account creation, deposits, withdrawals, transfers and per-account transaction history. The program stores accounts on disk (one JSON file per account) and includes simple password protection.
 
 ## Features
 
-- **Create Account**: Create a new bank account with customer name and age
-- **Deposit Money**: Add funds to your account
-- **Withdraw Money**: Withdraw funds from your account (with balance validation)
-- **Check Balance**: View your current account balance
-- **Transfer Money**: Transfer funds between two accounts
-- **Transaction History**: View all deposits, withdrawals, and transfers for your account
+- Create Account (name, age, password)
+- Deposit Money
+- Withdraw Money (balance validation)
+- Check Balance
+- Transfer Money between accounts
+- View Transaction History
 
 ## Requirements
 
-- Python 3.10 or higher (uses `match-case` statement which requires Python 3.10+)
+- Python 3.10 or higher (uses the match-case statement)
 
 ## Installation
 
-1. Clone or download the project files
-2. No external dependencies required - uses only Python standard library
+1. Clone or download the project
+2. No external dependencies required (standard library only)
 
-## How to Run
+## How to run
 
 ```bash
 python main.py
 ```
 
-After running the command, you'll see the main menu:
+## Menus
 
-```
-Welcome to Banking System
-
-1: Create Account
-2: Deposit
-3: Withdraw
-4: Balance
-5: Transfer
-6: Transfer History
-7: Exit
-```
-
-## Usage Guide
-
-### 1. Create Account
-- Select option `1` from the menu
-- Enter your name
-- Enter your age
-- You will receive a unique account ID
-
-### 2. Deposit Money
-- Select option `2` from the menu
-- Enter your account ID
-- Enter the amount to deposit
-- Your balance will be updated and transaction recorded
-
-### 3. Withdraw Money
-- Select option `3` from the menu
-- Enter your account ID
-- Enter the amount to withdraw
-- The system will verify you have sufficient balance before processing
-- Your balance will be updated and transaction recorded
-
-### 4. Check Balance
-- Select option `4` from the menu
-- Enter your account ID
-- Your current balance will be displayed
-
-### 5. Transfer Money
-- Select option `5` from the menu
-- Enter your account ID (sender)
-- Enter the recipient's account ID
-- Enter the transfer amount
-- The system will verify you have sufficient balance
-- Both accounts will be updated with the transaction recorded
-
-### 6. Transaction History
-- Select option `6` from the menu
-- Enter your account ID
-- All transactions (deposits, withdrawals, transfers) will be displayed
-
-### 7. Exit
-- Select option `7` to exit the application
-
-## Example Session
-
-```
-Welcome to Banking System
+Main menu (shown at startup):
 
 1: Create Account
-2: Deposit
-3: Withdraw
-4: Balance
-5: Transfer
-6: Transfer History
-7: Exit
+2: Already have an account
+3: Exit
 
-Enter your choice: 1
-Enter Name: John Doe
-Enter Age: 30
+After logging in with an existing account (ID + password), the account menu is shown:
 
-Account Created Successfully
-Your id is: 1
+1: Deposit
+2: Withdraw
+3: Balance
+4: Transfer
+5: Transfer History
+6: Exit
 
-Enter your choice: 2
-Enter ID: 1
-Enter Amount: 1000
+## Data storage
 
-Amount Added Successfully
-Your balance is: 1000.0
+Each account is stored as a JSON file at data/<id>.json with the following fields:
 
-Enter your choice: 4
-Enter ID: 1
+- name: string
+- age: integer
+- password: string (stored in plain text)
+- balance: float
+- history: list of transaction strings
+- created_at: timestamp string
 
-Current balance is: 1000.0
+## Important notes & limitations
 
-Enter your choice: 7
-```
+- Account IDs are assigned sequentially (1, 2, 3, ...) based on files in the data/ directory.
+- Data persistence uses plain JSON files in data/ (not a database).
+- Passwords are stored in plain text in the JSON files — do not use this for sensitive data.
+- No concurrent access handling or input sanitization; suitable for learning and small demos only.
 
-## Data Structure
+## Example session
 
-The application uses a dictionary to store account information:
+1. Run `python main.py`
+2. Choose `1` to create an account and note your ID
+3. Choose `2` -> enter ID and password to log in
+4. Use the account menu to deposit, withdraw, transfer, or view history
 
-```python
-bank = {
-    account_id: {
-        "name": "Customer Name",
-        "age": 30,
-        "balance": 0.0,
-        "history": ["Transaction 1", "Transaction 2", ...]
-    }
-}
-```
-
-## Account Information
-
-Each account contains:
-- **name**: Customer's name
-- **age**: Customer's age
-- **balance**: Current account balance (initially 0.0)
-- **history**: List of all transactions performed on the account
-
-## Limitations
-
-- Account IDs are generated sequentially based on the number of existing accounts
-- Data is stored in memory only - all account information is lost when the program closes
-- No authentication or security features (no passwords)
-- No transaction fee implementation
-- No overdraft protection or minimum balance requirements
-
-## Future Enhancements
-
-Possible improvements for future versions:
-- Persistent data storage using database or file I/O
-- User authentication with passwords
-- Transaction fees
-- Interest calculations
-- Overdraft protection
-- Admin features for account management
-- Detailed date/time tracking for transactions
-- Account closing functionality
-
-## Project Structure
+## Project structure
 
 ```
 Banking System/
-├── main.py          # Main application file with all functions
-└── README.md        # This file
+├── main.py
+└── README.md
 ```
-
-## Author
-
-Created as an intermediate Python learning project.
 
 ## License
 
-This project is free to use and modify for educational purposes.
+Educational / example code. Use and modify freely for learning purposes.
